@@ -15,6 +15,10 @@ argument-hint: "task description (optional)"
 
 Evidence before claims, always.
 
+## Agent Delegation
+
+Delegate verification checks to `reviewer` agent. Use `worker` for fixes.
+
 ## Iron Law
 
 ```
