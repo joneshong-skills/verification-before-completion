@@ -55,6 +55,19 @@ Skip any step = unverified assertion.
 | Requirements met | Line-by-line checklist verified | "Tests pass" |
 | Agent completed | VCS diff shows actual changes | Agent reports "success" |
 
+## Step 5: Elegance Check (Non-Trivial Only)
+
+For changes touching 3+ files or involving architectural decisions, pause before claiming done:
+
+```
+ASK: "Is there a simpler structure with fewer moving parts?"
+  - YES, and refactor is small → Do it now
+  - YES, but refactor expands scope → Log as follow-up, ship current
+  - NO, this is already minimal → Proceed
+```
+
+Skip this for: single-file fixes, config changes, typo corrections.
+
 ## Red Flags — STOP
 
 If you catch yourself:
@@ -114,10 +127,11 @@ NEVER: Trust report without checking
 ## Integration
 
 - Called naturally at the end of **systematic-debugging** Phase 4
-- Pairs with **test-driven-development** red-green verification
+- Pairs with **tdd** for red-green verification and confirming TDD cycle completion
 - Used by **skill-tester** T4 Runtime checks
 - Should be applied before any `git commit` or PR creation
-
+- **code-review-interceptor** — Verify review findings are resolved before marking complete
+- **four-step-debug** — Verify debug fix is properly tested before completion
 ## Continuous Improvement
 
 This skill evolves with each use. After every invocation:
