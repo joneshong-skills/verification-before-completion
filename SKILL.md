@@ -54,6 +54,7 @@ Skip any step = unverified assertion.
 | Script works | `--help` or dry-run: exit 0 | "Looks correct" |
 | Requirements met | Line-by-line checklist verified | "Tests pass" |
 | Agent completed | VCS diff shows actual changes | Agent reports "success" |
+| Spawn/respawn system | Process-count invariant: `pgrep -fc '<pattern>'` == expected after N restarts | "Restarted once, works" |
 
 ## Step 5: Elegance Check (Non-Trivial Only)
 
@@ -112,6 +113,15 @@ VERIFY changes match expectations
 REPORT actual state
 NEVER: Trust report without checking
 ```
+
+**Spawn/respawn systems (TTS engines, embed_worker, fleet, tmux-relay pools):**
+```
+RUN: restart N times, then `pgrep -fc '<process-pattern>'`
+SEE: count == expected (no zombies / duplicates accumulating)
+THEN: "Respawn leaves exactly N live processes"
+NEVER: "It restarted once, so it works" (一次重啟 OK ≠ 無洩漏)
+```
+macOS has no /proc — use `pgrep -fc`. Mirrors coding-discipline §3「驗修復用最易觸發輸入 probe」: don't test "still works", test "the failure symptom can't recur".
 
 ## Common Rationalizations
 
